@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="{{url_for('static', filename='css/w3.css')}}"
+    />
+    <style>
+      #mycamera,
+      #myresult {
+        width: 320px;
+        height: 240px;
+        border: 1px solid #c0c0c0;
+      }
+    </style>
+    <title>School v1.0</title>
+  </head>
+  <body class="w3-light-gray">
+    <div class="w3-bar w3-green">
+      <h5 class="w3-bar-item w3-left">School v1.0</h5>
+      <a
+        href="{{ url_for('list_student') }}"
+        class="w3-bar-item w3-button w3-right w3-margin"
+        >List</a
+      >
+      <a
+        href="{{ url_for('add_student') }}"
+        class="w3-bar-item w3-button w3-right w3-margin"
+        >Add</a
+      >
+    </div>
+    <div class="w3-container w3-padding">
+      {% block content %} {% endblock %}
+      <center>
+        <hr />
+        &copy; Jaymark Erojo, 2025
+      </center>
+    </div>
+    <script src="{{url_for('static', filename='js/webcam.min.js')}}"></script>
+    <script>
+      Webcam.set({
+        width: 320,
+        height: 240,
+        dest_width: 320,
+        dest_height: 240,
+        image_format: "jpeg",
+        jpeg_quality: 90,
+        force_flash: false,
+        flip_horiz: true,
+        fps: 45,
+      });
+
+      Webcam.attach("#mycamera");
+
+      window.takepicture = function() {
+        Webcam.snap(function(data_uri) {
+            document.getElementById("myresult").innerHTML =
+                '<img src="' + data_uri + '"/>';
+            document.getElementById("photo_data").value = data_uri;
+
+            const live = document.getElementById("live_photo");
+            if(live) live.src = data_uri;
+        });
+		
+        const idno = document.getElementById("idno").value;
+        const lastname = document.getElementById("lastname").value;
+        const firstname = document.getElementById("firstname").value;
+        const courseText =
+          document.getElementById("course").selectedOptions[0].text;
+        const levelText =
+          document.getElementById("level").selectedOptions[0].text;
+
+        document.getElementById("myidno").innerText = idno;
+        document.getElementById("mylastname").innerText = lastname;
+        document.getElementById("myfirstname").innerText = firstname;
+        document.getElementById("mycourse").innerText = courseText;
+        document.getElementById("mylevel").innerText = levelText;
+      }
+
+      function savedata() {
+        Webcam.upload(data_uri, "myscript.php", function (code, text) {
+          // Upload complete!
+          // 'code' will be the HTTP response code from the server, e.g. 200
+          // 'text' will be the raw response content
+        });
+      }
+    </script>
+  </body>
+</html>

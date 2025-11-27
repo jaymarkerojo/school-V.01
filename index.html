@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="w3-row-padding">
+
+  <div class="w3-half">
+    <div class="w3-container w3-white w3-padding w3-card-4">
+      <h3>Student Details</h3>
+
+      {% if selected_student %}
+        <center>
+          {% if selected_student.photo %}
+      <center><div id="myresult">{{selected_student.photo}}</div></center><br>
+                 style="width:150px;height:150px;border-radius:50%;">
+          {% else %}
+            <p>No photo available</p>
+          {% endif %}
+        </center>
+
+        <p><b>IDNO:</b> {{ selected_student.idno }}</p>
+        <p><b>Last Name:</b> {{ selected_student.lastname }}</p>
+        <p><b>First Name:</b> {{ selected_student.firstname }}</p>
+        <p><b>Course:</b> {{ selected_student.course }}</p>
+        <p><b>Level:</b> {{ selected_student.level }}</p>
+
+      {% else %}
+        <p>Select a student from the list to view details.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="w3-half">
+    <div class="w3-container w3-white w3-padding w3-card-4">
+      <h3>Student List</h3>
+
+      <table class="w3-table-all w3-hoverable">
+        <tr class="w3-green">
+          <th>IDNO</th>
+          <th>NAME</th>
+          <th>COURSE</th>
+          <th>LEVEL</th>
+          <th>ACTION</th>
+        </tr>
+
+        {% for s in students %}
+        <tr>
+          <td>{{ s.idno }}</td>
+          <td>{{ s.lastname }}, {{ s.firstname }}</td>
+          <td>{{ s.course }}</td>
+          <td>{{ s.level }}</td>
+          <td>
+            <a href="{{ url_for('list_student', selected_id=s.id) }}" class="w3-button w3-blue">👁</a>
+            <a href="{{ url_for('delete_student', id=s.id) }}" class="w3-button w3-red">X</a>
+          </td>
+        </tr>
+        {% endfor %}
+
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function takepicture() {
+    Webcam.snap(function(data_uri) {
+        document.getElementById("myresult").innerHTML =
+            '<img src="' + data_uri + '" width="200">';
+
+        document.getElementById("photo_data").value = data_uri;
+
+        document.getElementById("saveBtn").disabled = false;
+    });</script>
+
+{% endblock %}

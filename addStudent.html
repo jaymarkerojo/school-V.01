@@ -1,0 +1,114 @@
+{% extends 'base.html' %}
+{% block content %}
+<br />
+
+<form action="{{ url_for('save_student') }}" method="POST">
+
+<div class="w3-row-padding">
+
+  <!-- LEFT SIDE -->
+  <div class="w3-container w3-half">
+    <div class="w3-container w3-card-4 w3-padding">
+      <center>
+        <div id="mycamera" class="w3-padding w3-center"></div><br>
+      </center>
+
+      <p>
+        <label><b>IDNO</b></label>
+        <input type="number" id="idno" name="idno" class="w3-input w3-border">
+      </p>
+
+      <p>
+        <label><b>Last Name</b></label>
+        <input type="text" id="lastname" name="lastname" class="w3-input w3-border">
+      </p>
+
+      <p>
+        <label><b>First Name</b></label>
+        <input type="text" id="firstname" name="firstname" class="w3-input w3-border">
+      </p>
+
+      <p>
+        <label><b>Course</b></label>
+        <select id="course" name="course" class="w3-select w3-border">
+          <option value="BSIT">Information Technology</option>
+          <option value="BSCS">Computer Science</option>
+          <option value="BSED">Education</option>
+          <option value="BSMT">Maritime</option>
+        </select>
+      </p>
+
+      <p>
+        <label><b>Level</b></label>
+        <select id="level" name="level" class="w3-select w3-border">
+          <option value="1st">1st Year</option>
+          <option value="2nd">2nd Year</option>
+          <option value="3rd">3rd Year</option>
+          <option value="4th">4th Year</option>
+        </select>
+      </p>
+
+      <input type="hidden" id="photo_data" name="photo_data">
+
+      <button type="button" onclick="takepicture()" class="w3-button w3-green w3-left w3-padding">📷 Take Picture</button>
+
+    </div>
+  </div>
+
+  <div class="w3-container w3-half">
+    <div class="w3-container w3-white w3-padding w3-card-4">
+      <center><div id="myresult"></div></center>
+      <br>
+
+      <table class="w3-table-all">
+        <tr><td><b>IDNO</b></td><td><div id="myidno"></div></td></tr>
+        <tr><td><b>Last Name</b></td><td><div id="mylastname"></div></td></tr>
+        <tr><td><b>First Name</b></td><td><div id="myfirstname"></div></td></tr>
+        <tr><td><b>Course</b></td><td><div id="mycourse"></div></td></tr>
+        <tr><td><b>Level</b></td><td><div id="mylevel"></div></td></tr>
+      </table>
+
+    </div>
+    <p class="w3-right">
+      <button type="submit" class="w3-button w3-blue" id="saveBtn">💾 SAVE</button>
+    </p>
+
+  </div>
+
+</div>
+
+</form>
+
+<script>
+  Webcam.set({
+    width: 320,
+    height: 240,
+    image_format: "jpeg",
+    jpeg_quality: 90
+  });
+
+  Webcam.attach("#mycamera");
+
+  document.getElementById("saveBtn").disabled = true;
+
+  function takepicture() {
+    Webcam.snap(function(data_uri) {
+        document.getElementById("myresult").innerHTML =
+            '<img src="' + data_uri + '" width="200">';
+
+        document.getElementById("photo_data").value = data_uri;
+
+        document.getElementById("saveBtn").disabled = false;
+    });
+
+    document.getElementById("myidno").innerText = document.getElementById("idno").value;
+    document.getElementById("mylastname").innerText = document.getElementById("lastname").value;
+    document.getElementById("myfirstname").innerText = document.getElementById("firstname").value;
+    document.getElementById("mycourse").innerText =
+      document.getElementById("course").selectedOptions[0].text;
+    document.getElementById("mylevel").innerText =
+      document.getElementById("level").selectedOptions[0].text;
+  }
+</script>
+
+{% endblock %}
